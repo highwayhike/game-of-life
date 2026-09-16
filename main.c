@@ -4,8 +4,8 @@
 
 
 
-#define WIDTH 16
-#define HEIGHT 16
+#define WIDTH (16)
+#define HEIGHT (16)
 
 
 typedef enum {
@@ -17,12 +17,13 @@ typedef struct {
     State state;    // Alive or dead 
 } Cell;
 
-Cell grid[WIDTH][HEIGHT];
+Cell grid[HEIGHT][WIDTH];
 
-void _init_grid();
-int print_grid();
-void populate_grid();
-int count_neighbours();
+void _init_grid();	// Initializes grid full of dead cells at the beginning
+int print_grid();	// Prints current grid configuration
+void populate_grid();	// Populates grid with the desired starting pattern
+void next_generation();	// Changes grid according to game logic, spawns new generation
+
 
 void _init_grid(){
     for (size_t i = 0; i < HEIGHT; i++){
@@ -54,6 +55,50 @@ void populate_grid(){
 	grid[HEIGHT/2][(WIDTH/2) - 1].state = ALIVE;	
 }
 
+void next_generation(){
+	
+	Cell new_grid[HEIGHT][WIDTH];	// Next generation grid
+					//
+	
+	for (short int i = 0; i < HEIGHT; i++){
+		for (short int j = 0; j < WIDTH; j++){
+			int alive_n = 0;
+			for (short int k = -1; k <= 1; k++){
+				for (short int l = -1; l <= 1; l++){
+					
+					if (k == 0 && l == 0) continue;	// Ignore cases where grid[i][j]
+					short int n_i, n_j;
+					
+					n_i = i + k;
+					n_j = j + l;
+
+					if (n_i < 0 || n_i >= HEIGHT || n_j < 0 || n_j >= WIDTH) continue;
+
+					if (grid[n_i][n_j].state == ALIVE) alive_n++;
+
+					
+			
+				}
+			}
+			
+			if (grid[i][j].state == ALIVE){
+				if (alive_n == 2 || alive_n == 3) new_grid[i][j].state = ALIVE;
+				else new_grid[i][j].state = DEAD;
+			}
+			else {
+				if (alive_n == 3) new_grid[i][j].state = ALIVE;
+				else new_grid[i][j].state = DEAD;
+			}	
+		}
+	}
+	
+	for (short int i = 0; i < HEIGHT; i++){
+		for (short int j = 0; j < WIDTH; j++){
+			grid[i][j] = new_grid[i][j];
+		}
+	}	
+}
+
 int main(int argc, char *argv[]){
 	State state;
 	Cell cell;
@@ -63,6 +108,7 @@ int main(int argc, char *argv[]){
 	while (print_grid() != 0){
 		sleep(1);	// Sleep one second => one generation is one second
 		system("clear");
+		next_generation();
 	}
 
 	return 0;
