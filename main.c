@@ -4,12 +4,12 @@
 
 
 
-#define WIDTH (16)
-#define HEIGHT (16)
+#define WIDTH (36)
+#define HEIGHT (36)
 
 
 typedef enum {
-    ALIVE = '#',
+    ALIVE = 'o',
     DEAD = '-'
 } State;
 
@@ -50,9 +50,35 @@ int print_grid(){
 
 void populate_grid(){
 	// Generating starting patterns
-	grid[HEIGHT/2][WIDTH/2].state = ALIVE;
-	grid[HEIGHT/2][(WIDTH/2) + 1].state = ALIVE;
-	grid[HEIGHT/2][(WIDTH/2) - 1].state = ALIVE;	
+	
+
+	// Blinker pattern
+	//grid[HEIGHT/2][WIDTH/2].state = ALIVE;
+	//grid[HEIGHT/2][(WIDTH/2) + 1].state = ALIVE;
+	//grid[HEIGHT/2][(WIDTH/2) - 1].state = ALIVE;	
+	
+
+	// Glider 
+	grid[HEIGHT / 2][WIDTH / 2].state = ALIVE;
+	grid[(HEIGHT / 2) + 1][(WIDTH / 2) + 1].state = ALIVE;
+	grid[(HEIGHT / 2) - 1][(WIDTH / 2) + 2].state = ALIVE;
+	grid[HEIGHT / 2][(WIDTH / 2) + 2].state = ALIVE;
+	grid[(HEIGHT / 2) + 1][(WIDTH / 2) + 2].state = ALIVE;
+	
+	// Glider 
+	grid[HEIGHT / 2][WIDTH / 2].state = ALIVE;
+	grid[(HEIGHT / 2) + 1][(WIDTH / 2)].state = ALIVE;
+	grid[(HEIGHT / 2) - 1][(WIDTH / 2)].state = ALIVE;
+	grid[HEIGHT / 2][(WIDTH / 2)].state = ALIVE;
+	grid[(HEIGHT / 2) + 1][(WIDTH / 2)].state = ALIVE;
+	
+	// Glider 
+	grid[HEIGHT / 4][WIDTH / 4].state = ALIVE;
+	grid[(HEIGHT / 4) + 1][(WIDTH / 4) + 1].state = ALIVE;
+	grid[(HEIGHT / 4) - 1][(WIDTH / 4) + 2].state = ALIVE;
+	grid[HEIGHT / 4][(WIDTH / 4) + 2].state = ALIVE;
+	grid[(HEIGHT / 4) + 1][(WIDTH / 4) + 2].state = ALIVE;
+	
 }
 
 void next_generation(){
@@ -100,15 +126,19 @@ void next_generation(){
 }
 
 int main(int argc, char *argv[]){
+
 	State state;
 	Cell cell;
 	_init_grid();
 	populate_grid();
+	int num_generations = 0;
 
 	while (print_grid() != 0){
 		sleep(1);	// Sleep one second => one generation is one second
 		system("clear");
+		printf("Generation: %d\n", num_generations);
 		next_generation();
+		num_generations++;
 	}
 
 	return 0;
