@@ -1,10 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <time.h>
 
 
-
-#define WIDTH (36)
+#define WIDTH (150)
 #define HEIGHT (36)
 
 
@@ -49,7 +49,7 @@ int print_grid(){
 }
 
 void populate_grid(){
-	// Generating starting patterns
+	// Generating random starting patterns
 	
 
 	// Blinker pattern
@@ -59,26 +59,63 @@ void populate_grid(){
 	
 
 	// Glider 
-	grid[HEIGHT / 2][WIDTH / 2].state = ALIVE;
-	grid[(HEIGHT / 2) + 1][(WIDTH / 2) + 1].state = ALIVE;
-	grid[(HEIGHT / 2) - 1][(WIDTH / 2) + 2].state = ALIVE;
-	grid[HEIGHT / 2][(WIDTH / 2) + 2].state = ALIVE;
-	grid[(HEIGHT / 2) + 1][(WIDTH / 2) + 2].state = ALIVE;
+	//grid[HEIGHT / 2][WIDTH / 2].state = ALIVE;
+	//grid[(HEIGHT / 2) + 1][(WIDTH / 2) + 1].state = ALIVE;
+	//grid[(HEIGHT / 2) - 1][(WIDTH / 2) + 2].state = ALIVE;
+	//grid[HEIGHT / 2][(WIDTH / 2) + 2].state = ALIVE;
+	//grid[(HEIGHT / 2) + 1][(WIDTH / 2) + 2].state = ALIVE;
 	
-	// Glider 
-	grid[HEIGHT / 2][WIDTH / 2].state = ALIVE;
-	grid[(HEIGHT / 2) + 1][(WIDTH / 2)].state = ALIVE;
-	grid[(HEIGHT / 2) - 1][(WIDTH / 2)].state = ALIVE;
-	grid[HEIGHT / 2][(WIDTH / 2)].state = ALIVE;
-	grid[(HEIGHT / 2) + 1][(WIDTH / 2)].state = ALIVE;
+
+	// Gosper glider gun 
 	
-	// Glider 
-	grid[HEIGHT / 4][WIDTH / 4].state = ALIVE;
-	grid[(HEIGHT / 4) + 1][(WIDTH / 4) + 1].state = ALIVE;
-	grid[(HEIGHT / 4) - 1][(WIDTH / 4) + 2].state = ALIVE;
-	grid[HEIGHT / 4][(WIDTH / 4) + 2].state = ALIVE;
-	grid[(HEIGHT / 4) + 1][(WIDTH / 4) + 2].state = ALIVE;
+	// BLOCK
+	grid[HEIGHT / 6][WIDTH].state = ALIVE;	
+	grid[HEIGHT / 6 + 1][WIDTH].state = ALIVE;	
+	grid[HEIGHT / 6][WIDTH + 1].state = ALIVE;	
+	grid[HEIGHT / 6 + 1][WIDTH + 1].state = ALIVE;	
 	
+	// GUN PART I
+	grid[HEIGHT / 6][WIDTH + 10].state = ALIVE;	
+	grid[HEIGHT / 6 + 1][WIDTH  + 10].state = ALIVE;	
+	grid[HEIGHT / 6 + 2][WIDTH + 10].state = ALIVE;	
+	grid[HEIGHT / 6 - 1][WIDTH + 11].state = ALIVE;	
+	grid[HEIGHT / 6 + 3][WIDTH + 11].state = ALIVE;	
+	grid[HEIGHT / 6 - 2][WIDTH + 12].state = ALIVE;	
+	grid[HEIGHT / 6 + 4][WIDTH + 12].state = ALIVE;	
+	grid[HEIGHT / 6 - 2][WIDTH + 13].state = ALIVE;	
+	grid[HEIGHT / 6 + 4][WIDTH + 13].state = ALIVE;	
+	grid[HEIGHT / 6 - 1][WIDTH+ 15].state = ALIVE;	
+	grid[HEIGHT / 6][WIDTH + 16].state = ALIVE;	
+	grid[HEIGHT / 6 + 3][WIDTH + 15].state = ALIVE;	
+	grid[HEIGHT / 6 + 2][WIDTH + 16].state = ALIVE;	
+	grid[HEIGHT / 6 + 1][WIDTH + 16].state = ALIVE;	
+	grid[HEIGHT / 6 + 1][WIDTH + 17].state = ALIVE;	
+	grid[HEIGHT / 6 + 1][WIDTH + 14].state = ALIVE;	
+
+	
+	// GUN PART II
+	grid[HEIGHT / 6 - 2][WIDTH + 20].state = ALIVE;	
+	grid[HEIGHT / 6 - 2][WIDTH + 21].state = ALIVE;	
+	grid[HEIGHT / 6 - 1][WIDTH + 20].state = ALIVE;	
+	grid[HEIGHT / 6 -1][WIDTH + 21].state = ALIVE;	
+	grid[HEIGHT / 6][WIDTH + 20].state = ALIVE;	
+	grid[HEIGHT / 6][WIDTH + 21].state = ALIVE;	
+	grid[HEIGHT / 6 - 3][WIDTH + 22].state = ALIVE;	
+	grid[HEIGHT / 6 + 1][WIDTH + 22].state = ALIVE;	
+	grid[HEIGHT / 6 + 1][WIDTH + 24].state = ALIVE;	
+	grid[HEIGHT / 6 - 3][WIDTH + 24].state = ALIVE;	
+	grid[HEIGHT / 6 + 2][WIDTH + 24].state = ALIVE;	
+	grid[HEIGHT / 6 - 4][WIDTH + 24].state = ALIVE;	
+	
+	
+	// Block
+	grid[HEIGHT / 6 - 2][WIDTH + 34].state = ALIVE;
+	grid[HEIGHT / 6 -1][WIDTH + 34].state = ALIVE;
+	grid[HEIGHT / 6 - 2][WIDTH+ 35].state = ALIVE;
+	grid[HEIGHT / 6 -1][WIDTH + 35].state = ALIVE;
+	
+
+
 }
 
 void next_generation(){
@@ -126,11 +163,13 @@ void next_generation(){
 }
 
 int main(int argc, char *argv[]){
-
+	
 	State state;
 	Cell cell;
 	_init_grid();
 	populate_grid();
+
+
 	int num_generations = 0;
 
 	while (print_grid() != 0){

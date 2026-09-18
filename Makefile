@@ -7,7 +7,7 @@ $(DESTINATION) $(SOURCE):
 	$(CC) $(SOURCE) -o $(DESTINATION) $(CFLAGS)
 
 run:
-	./$(DESTINATION)
+	./$(DESTINATION) $()
 
 clean:
 	rm $(DESTINATION)
